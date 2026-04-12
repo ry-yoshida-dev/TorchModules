@@ -67,3 +67,15 @@ class TorchInferenceManager:
             input_ = input_.half()
 
         return input_
+
+    @property
+    def is_gpu_available(self) -> bool:
+        """
+        Check if the GPU is available.
+
+        Returns
+        -------
+        bool
+            True if the GPU is available, False otherwise.
+        """
+        return self.device.type == "cuda"
