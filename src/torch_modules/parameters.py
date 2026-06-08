@@ -14,7 +14,7 @@ class TorchParameters:
         Whether to use half precision.
     """
     weights_path: str
-    batch_size: int
+    batch_size: int = 64
     is_half_precision_enabled: bool = True
 
     def __post_init__(self):
