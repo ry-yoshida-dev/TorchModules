@@ -27,7 +27,7 @@ class TorchInferenceManager:
         is_half_precision_enabled: bool
             Whether to cast the model and inputs to float16 on the selected device.
         """
-        self.device = torch.device(Device.detect())
+        self.device = Device.detect().torch_device
         self.is_half_precision_enabled = is_half_precision_enabled
         if self.is_half_precision_enabled and self.device.type == "cpu":
             warnings.warn(

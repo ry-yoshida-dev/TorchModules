@@ -37,3 +37,15 @@ class Device(StrEnum):
         if torch.backends.mps.is_available():
             return cls.MPS
         return cls.CPU
+
+    @property
+    def torch_device(self) -> torch.device:
+        """
+        Return this device as a ``torch.device``.
+
+        Returns
+        -------
+        torch.device
+            Torch device corresponding to this enum member.
+        """
+        return torch.device(self.value)
