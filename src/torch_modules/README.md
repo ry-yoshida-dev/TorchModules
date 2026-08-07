@@ -8,6 +8,7 @@ The `torch_modules` package groups utilities for running PyTorch models on tenso
 
 | Component | Description |
 | --------- | ----------- |
+| [`device.py`](./device.py) | `Device`: `StrEnum` of `cpu`/`cuda`, with `Device.detect()` picking the available one |
 | [`inference_manager.py`](./inference_manager.py) | `TorchInferenceManager`: device selection, optional half precision, `setup_model`, `preprocess_input` |
 | [`preprocessor.py`](./preprocessor.py) | `TorchPreprocessor`: build `Compose` from a config dict / `DictConfig` (v1 or v2 transforms) |
 | [`dataset/`](./dataset/README.md) | Abstract `TorchTensorDataset` and concrete image datasets |
