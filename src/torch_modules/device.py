@@ -13,10 +13,13 @@ class Device(StrEnum):
         Run on the CPU.
     CUDA : str
         Run on a CUDA GPU.
+    MPS : str
+        Run on an Apple Silicon GPU through Metal Performance Shaders.
     """
 
     CPU = "cpu"
     CUDA = "cuda"
+    MPS = "mps"
 
     @classmethod
     def detect(cls) -> "Device":
@@ -26,6 +29,11 @@ class Device(StrEnum):
         Returns
         -------
         Device
-            ``Device.CUDA`` when a CUDA GPU is available, otherwise ``Device.CPU``.
+            ``Device.CUDA`` when a CUDA GPU is available, ``Device.MPS`` when an
+            Apple Silicon GPU is available, otherwise ``Device.CPU``.
         """
-        return cls.CUDA if torch.cuda.is_available() else cls.CPU
+        if torch.cuda.is_available():
+            return cls.CUDA
+        if torch.backends.mps.is_available():
+            return cls.MPS
+        return cls.CPU

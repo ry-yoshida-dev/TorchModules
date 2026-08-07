@@ -2,6 +2,8 @@
 import torch
 import warnings
 
+from .device import Device
+
 class TorchInferenceManager:
     """
     Manager for inference with PyTorch.
@@ -25,7 +27,7 @@ class TorchInferenceManager:
         is_half_precision_enabled: bool
             Whether to cast the model and inputs to float16 on the selected device.
         """
-        self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        self.device = torch.device(Device.detect())
         self.is_half_precision_enabled = is_half_precision_enabled
         if self.is_half_precision_enabled and self.device.type == "cpu":
             warnings.warn(
@@ -78,4 +80,4 @@ class TorchInferenceManager:
         bool
             True if the GPU is available, False otherwise.
         """
-        return self.device.type == "cuda"
+        return self.device.type in (Device.CUDA, Device.MPS)
