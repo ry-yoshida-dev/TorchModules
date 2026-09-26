@@ -17,7 +17,7 @@ class TorchParameters:
     batch_size: int = 64
     is_half_precision_enabled: bool = True
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         if self.batch_size <= 0:
             raise ValueError(f"batch_size must be greater than 0. got {self.batch_size}")
         
