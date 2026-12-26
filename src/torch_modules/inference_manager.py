@@ -1,8 +1,10 @@
 
-import torch
 import warnings
 
+import torch
+
 from .device import Device
+
 
 class TorchInferenceManager:
     """
