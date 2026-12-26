@@ -33,3 +33,5 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 torch_modules = ["py.typed"]
+
+[tool.uv]
