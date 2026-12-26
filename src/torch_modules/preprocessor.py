@@ -1,11 +1,13 @@
 
+from collections.abc import Callable
+from typing import Any, cast
+
 import torch
 import torchvision.transforms as T  # pyright: ignore[reportMissingTypeStubs]
 import torchvision.transforms.v2 as T_v2  # pyright: ignore[reportMissingTypeStubs]
-
-from PIL import Image
-from typing import Any, cast, Callable
 from omegaconf import DictConfig, OmegaConf
+from PIL import Image
+
 
 class TorchPreprocessor:
     """
@@ -41,11 +43,16 @@ class TorchPreprocessor:
             }
         is_v2_enabled: bool, optional
             If True, use torchvision.transforms.v2. Defaults to True.
+
+        Raises
+        ------
+        TypeError
+            If a DictConfig does not resolve to a dict, such as one that holds None.
         """
         if isinstance(config, DictConfig):
             new_config = OmegaConf.to_container(config, resolve=True)
             if not isinstance(new_config, dict):
-                raise ValueError(f"config is not a dict. got {type(new_config)}")
+                raise TypeError(f"config is not a dict. got {type(new_config)}")
             config = cast(dict[str, Any], new_config)
         
         self.is_v2_enabled = is_v2_enabled

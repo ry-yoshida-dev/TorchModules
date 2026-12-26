@@ -1,11 +1,14 @@
 from __future__ import annotations
 
-import torch
-import numpy as np
-from PIL import Image
-from typing import Callable
+from collections.abc import Callable
 from dataclasses import dataclass
+
+import numpy as np
+import torch
+from PIL import Image
+
 from ..dataset import TorchTensorDataset
+
 
 @dataclass
 class ImageDataset(TorchTensorDataset):

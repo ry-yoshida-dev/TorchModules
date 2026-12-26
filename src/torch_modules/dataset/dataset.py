@@ -5,6 +5,7 @@ from abc import ABC, abstractmethod
 import torch
 from torch.utils.data import Dataset
 
+
 class TorchTensorDataset(ABC, Dataset[tuple[int, torch.Tensor]]):
     """
     Base class for all datasets.
